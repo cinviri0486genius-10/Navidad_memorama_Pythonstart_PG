@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorama 3D: Navidad & Python</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor de nieve animada -->
+    <div id="snow-container"></div>
+
+    <header>
+        <h1>🎄 Memorama 3D: Navidad & Python 🐍</h1>
+        <p class="subtitle">Encuentra el par de cada concepto o bloque de código</p>
+        <div class="stats">
+            <span>Movimientos: <strong id="moves">0</strong></span>
+            <span>Parejas: <strong id="matches">0</strong> / 14</span>
+            <button id="restart-btn">🔄 Reiniciar Juego</button>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <div class="grid" id="game-board"></div>
+    </main>
+
+    <!-- Modal de Victoria -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎅 ¡Feliz Navidad y Código Limpio! 🎄</h2>
+            <p>Has dominado todos los conceptos de Python en <strong id="final-moves">0</strong> movimientos.</p>
+            <button id="play-again-btn">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

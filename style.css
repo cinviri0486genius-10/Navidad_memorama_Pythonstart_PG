@@ -1,0 +1,290 @@
+:root {
+    --xmas-red: #b3000c;
+    --xmas-dark-red: #7a0008;
+    --xmas-green: #0b3b24;
+    --xmas-light-green: #165b33;
+    --xmas-gold: #f8b229;
+    --python-blue: #3776ab;
+    --code-bg: #1e1e2e;
+    --text-light: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, var(--xmas-light-green), var(--xmas-green));
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efecto de Nieve */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+
+/* Encabezado y Controles */
+header {
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+}
+
+h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2.8rem;
+    color: var(--xmas-gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 1px solid var(--xmas-gold);
+    flex-wrap: wrap;
+}
+
+button {
+    background: var(--xmas-red);
+    color: white;
+    border: 2px solid var(--xmas-gold);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    background: var(--xmas-dark-red);
+    transform: scale(1.05);
+}
+
+/* Tablero y Cuadrícula 3D */
+.game-container {
+    z-index: 2;
+    padding: 10px 20px 40px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 14px;
+    perspective: 1200px; /* Profundidad 3D */
+}
+
+/* Responsividad para pantallas medianas y pequeñas */
+@media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 2rem; }
+}
+
+/* Tarjeta 3D */
+.card {
+    background-color: transparent;
+    height: 145px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    border-radius: 12px;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-inner {
+    box-shadow: 0 0 15px var(--xmas-gold);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border: 2px solid var(--xmas-gold);
+}
+
+/* Frente de la tarjeta (Boca abajo - Regalo Navideño) */
+.card-front {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--xmas-red),
+        var(--xmas-red) 12px,
+        var(--xmas-dark-red) 12px,
+        var(--xmas-dark-red) 24px
+    );
+    color: var(--xmas-gold);
+}
+
+.card-front .icon {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+}
+
+.card-front .label {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Reverso de la tarjeta (Boca arriba - Contenido Python) */
+.card-back {
+    background-color: var(--code-bg);
+    color: #e0e0e0;
+    transform: rotateY(180deg);
+}
+
+.card-back.concept-type {
+    border-color: #4ade80;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+.card-back.code-type {
+    border-color: var(--python-blue);
+}
+
+.badge {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.concept-type .badge {
+    background-color: #166534;
+    color: #bbf7d0;
+}
+
+.code-type .badge {
+    background-color: var(--python-blue);
+    color: white;
+}
+
+.card-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.code-text {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 6px;
+    border-radius: 6px;
+    width: 100%;
+    text-align: left;
+    white-space: pre-wrap;
+    color: #a6e3a1;
+}
+
+/* Modal de Victoria */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--xmas-green);
+    border: 3px solid var(--xmas-gold);
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 450px;
+    box-shadow: 0 0 30px rgba(248, 178, 41, 0.5);
+}
+
+.modal-content h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    color: var(--xmas-gold);
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
